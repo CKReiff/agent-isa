@@ -1,0 +1,111 @@
+{
+  "framework": "Opc Engine",
+  "version": "1.0.0",
+  "architecture_status": {
+    "total_target_opcodes": 121,
+    "currently_implemented": 10,
+    "status": "Turing-Complete Baseline MVP Operational. 111 Operations Documented for Agentic Assembly."
+  },
+  "implemented_opcodes": {
+    "0x00": { "mnemonic": "END", "args": 0, "layout": "[]", "description": "Halt thread execution immediately." },
+    "0x01": { "mnemonic": "SET_MEM", "args": 2, "layout": "[Address, Value]", "description": "Write integer value directly to memory address." },
+    "0x02": { "mnemonic": "ADD_MEM", "args": 2, "layout": "[Address, Value]", "description": "Add integer value to data at memory address." },
+    "0x03": { "mnemonic": "SUB_MEM", "args": 2, "layout": "[Address, Value]", "description": "Subtract integer value from data at memory address." },
+    "0x10": { "mnemonic": "MOVE_X", "args": 2, "layout": "[EntityIdx, Delta]", "description": "Mutate entity horizontal coordinate offset." },
+    "0x11": { "mnemonic": "MOVE_Y", "args": 2, "layout": "[EntityIdx, Delta]", "description": "Mutate entity vertical coordinate offset." },
+    "0x12": { "mnemonic": "FOLLOW_MOUSE", "args": 1, "layout": "[EntityIdx]", "description": "Bind entity position memory directly to input pointers." },
+    "0x13": { "mnemonic": "WRAP_SCREEN", "args": 1, "layout": "[EntityIdx]", "description": "Handle viewport limit boundary collisions and loop wrap." },
+    "0x20": { "mnemonic": "JUMP_IF_GREATER", "args": 3, "layout": "[Address, CompareVal, TargetPC]", "description": "Conditional branch if target memory is greater than value." },
+    "0x21": { "mnemonic": "JUMP", "args": 1, "layout": "[TargetPC]", "description": "Force mutation of execution program counter pointer." }
+  },
+  "backlog_specification_to_be_built": {
+    "core_arithmetic_expansion_0x04_to_0x0F": {
+      "0x04": { "mnemonic": "MUL_MEM", "args": 2, "layout": "[Address, Value]", "description": "Multiply value at target address by integer value." },
+      "0x05": { "mnemonic": "DIV_MEM", "args": 2, "layout": "[Address, Value]", "description": "Divide value at target address by integer value with zero-protection." },
+      "0x06": { "mnemonic": "MOD_MEM", "args": 2, "layout": "[Address, Value]", "description": "Apply modulo operator to value at target address." },
+      "0x07": { "mnemonic": "INC_MEM", "args": 1, "layout": "[Address]", "description": "Increment target memory address value by 1." },
+      "0x08": { "mnemonic": "DEC_MEM", "args": 1, "layout": "[Address]", "description": "Decrement target memory address value by 1." },
+      "0x09": { "mnemonic": "ABS_MEM", "args": 1, "layout": "[Address]", "description": "Convert value at target address to its absolute integer value." },
+      "0x0A": { "mnemonic": "MIN_MEM", "args": 2, "layout": "[Address, LimitValue]", "description": "Clamp address data so it does not exceed a maximum limit value." },
+      "0x0B": { "mnemonic": "MAX_MEM", "args": 2, "layout": "[Address, LimitValue]", "description": "Clamp address data so it does not drop below a minimum limit value." }
+    },
+    "floating_point_and_trig_0x22_to_0x2F": {
+      "0x22": { "mnemonic": "F_ADD", "args": 2, "layout": "[Address, FloatValue]", "description": "Execute IEEE 754 float addition inside Float32 view." },
+      "0x23": { "mnemonic": "F_SUB", "args": 2, "layout": "[Address, FloatValue]", "description": "Execute IEEE 754 float subtraction inside Float32 view." },
+      "0x24": { "mnemonic": "F_MUL", "args": 2, "layout": "[Address, FloatValue]", "description": "Execute IEEE 754 float multiplication inside Float32 view." },
+      "0x25": { "mnemonic": "F_DIV", "args": 2, "layout": "[Address, FloatValue]", "description": "Execute IEEE 754 float division inside Float32 view." },
+      "0x26": { "mnemonic": "SIN_MEM", "args": 2, "layout": "[SourceAddr, TargetAddr]", "description": "Calculate Math.sin of value at SourceAddr and write result to TargetAddr." },
+      "0x27": { "mnemonic": "COS_MEM", "args": 2, "layout": "[SourceAddr, TargetAddr]", "description": "Calculate Math.cos of value at SourceAddr and write result to TargetAddr." },
+      "0x28": { "mnemonic": "TAN_MEM", "args": 2, "layout": "[SourceAddr, TargetAddr]", "description": "Calculate Math.tan of value at SourceAddr and write result to TargetAddr." },
+      "0x29": { "mnemonic": "SQRT_MEM", "args": 2, "layout": "[SourceAddr, TargetAddr]", "description": "Calculate Math.sqrt of value at SourceAddr and write result to TargetAddr." },
+      "0x2A": { "mnemonic": "ATAN2_MEM", "args": 3, "layout": "[Y_Addr, X_Addr, TargetAddr]", "description": "Calculate Math.atan2 angle vector for trajectory operations." }
+    },
+    "bitwise_logic_matrix_0x30_to_0x3F": {
+      "0x30": { "mnemonic": "BIT_AND", "args": 2, "layout": "[Address, Mask]", "description": "Apply bitwise AND expression onto targeted memory data block." },
+      "0x31": { "mnemonic": "BIT_OR", "args": 2, "layout": "[Address, Mask]", "description": "Apply bitwise OR expression onto targeted memory data block." },
+      "0x32": { "mnemonic": "BIT_XOR", "args": 2, "layout": "[Address, Mask]", "description": "Apply bitwise XOR expression onto targeted memory data block." },
+      "0x33": { "mnemonic": "BIT_NOT", "args": 1, "layout": "[Address]", "description": "Invert all bits of target integer data block." },
+      "0x34": { "mnemonic": "BIT_SHL", "args": 2, "layout": "[Address, BitShiftBits]", "description": "Bitwise shift-left mutation of target address." },
+      "0x35": { "mnemonic": "BIT_SHR", "args": 2, "layout": "[Address, BitShiftBits]", "description": "Bitwise shift-right mutation of target address." }
+    },
+    "hardware_and_async_io_0x40_to_0x4F": {
+      "0x40": { "mnemonic": "POLL_KEY", "args": 2, "layout": "[KeyCode, TargetAddr]", "description": "Query keyboard key matrix array state and write boolean to TargetAddr." },
+      "0x41": { "mnemonic": "POLL_TOUCH_COUNT", "args": 1, "layout": "[TargetAddr]", "description": "Count active touch pointers on mobile hardware screen interfaces." },
+      "0x42": { "mnemonic": "AUDIO_TONE_ON", "args": 2, "layout": "[FreqHz, TypeIdx]", "description": "Initialize a Web Audio Context Oscillator wave node at frequency." },
+      "0x43": { "mnemonic": "AUDIO_TONE_OFF", "args": 0, "layout": "[]", "description": "Kill active sound generator node audio processing stream." },
+      "0x44": { "mnemonic": "AUDIO_SET_VOL", "args": 1, "layout": "[VolumeGainRange0to100]", "description": "Adjust audio output gain amplifier context track level." },
+      "0x45": { "mnemonic": "NET_FETCH_JSON", "args": 2, "layout": "[StringURLPointer, TargetBufferOffset]", "description": "Asynchronously query an external web API string data sequence." },
+      "0x46": { "mnemonic": "GET_TIMESTAMP", "args": 1, "layout": "[TargetAddr]", "description": "Write high-precision performance.now execution millisecond count to memory." }
+    },
+    "canvas_rendering_context_0x50_to_0x78": {
+      "0x50": { "mnemonic": "DRAW_LINE", "args": 4, "layout": "[X1, Y1, X2, Y2]", "description": "Execute a clear stroke path between coordinates." },
+      "0x51": { "mnemonic": "DRAW_RECT_STROKE", "args": 4, "layout": "[X, Y, W, H]", "description": "Draw frame borders using active color settings." },
+      "0x52": { "mnemonic": "DRAW_CIRCLE_FILL", "args": 3, "layout": "[X, Y, Radius]", "description": "Render a filled arc vector geometry unit." },
+      "0x53": { "mnemonic": "DRAW_CIRCLE_STROKE", "args": 3, "layout": "[X, Y, Radius]", "description": "Render an outline arc vector geometry unit." },
+      "0x54": { "mnemonic": "DRAW_TRIANGLE_FILL", "args": 6, "layout": "[X1, Y1, X2, Y2, X3, Y3]", "description": "Fill a 3-point polygonal structural frame." },
+      "0x55": { "mnemonic": "SET_LINE_WIDTH", "args": 1, "layout": "[PixelWidth]", "description": "Adjust canvas line rendering width scalar." },
+      "0x56": { "mnemonic": "SET_ALPHA", "args": 1, "layout": "[Opacity0to100]", "description": "Adjust global transparency tracking variables." },
+      "0x57": { "mnemonic": "CLEAR_CANVAS", "args": 0, "layout": "[]", "description": "Force structural erasure of the active viewport layout frame." },
+      "0x58": { "mnemonic": "SAVE_CONTEXT", "args": 0, "layout": "[]", "description": "Push canvas transformation matrix state stack." },
+      "0x59": { "mnemonic": "RESTORE_CONTEXT", "args": 0, "layout": "[]", "description": "Pop canvas transformation matrix state stack." },
+      "0x5A": { "mnemonic": "TRANSLATE_VIEW", "args": 2, "layout": "[X, Y]", "description": "Apply matrix coordinate translation to canvas stream." },
+      "0x5B": { "mnemonic": "ROTATE_VIEW", "args": 1, "layout": "[AngleDegrees]", "description": "Apply matrix rotation translation to canvas stream." },
+      "0x5C": { "mnemonic": "SCALE_VIEW", "args": 2, "layout": "[X_Scale, Y_Scale]", "description": "Apply scale factor multipliers to canvas stream." },
+      "0x5D": { "mnemonic": "DRAW_TEXT", "args": 3, "layout": "[StringPtr, X, Y]", "description": "Decode ASCII characters out of memory and draw typography pixels." },
+      "0x5E": { "mnemonic": "SET_FONT_SIZE", "args": 1, "layout": "[SizePixels]", "description": "Mutate canvas text display dimension configurations." },
+      "0x5F": { "mnemonic": "DRAW_IMAGE_ASSET", "args": 5, "layout": "[AssetID, X, Y, W, H]", "description": "Blit image files or sprite map arrays straight to screen view." },
+      "0x60": { "mnemonic": "SET_CLIP_RECT", "args": 4, "layout": "[X, Y, W, H]", "description": "Define boundary rendering masks to contain drawing limits." },
+      "0x61": { "mnemonic": "BLIT_PIXEL_BUFFER", "args": 3, "layout": "[SourceBufferAddr, Length, TargetCanvasOffset]", "description": "Directly copy a pixel array to screen view for high-speed software rendering engines." },
+      "0x62": { "mnemonic": "DRAW_PATH_BEGIN", "args": 0, "layout": "[]", "description": "Initialize custom multi-vertex coordinate vector drawing paths." },
+      "0x63": { "mnemonic": "DRAW_PATH_MOVE_TO", "args": 2, "layout": "[X, Y]", "description": "Shift vector path tracking coordinates without drawing lines." },
+      "0x64": { "mnemonic": "DRAW_PATH_LINE_TO", "args": 2, "layout": "[X, Y]", "description": "Add a new vertex target tracking line element to the path grid." },
+      "0x65": { "mnemonic": "DRAW_PATH_CLOSE", "args": 0, "layout": "[]", "description": "Bridge first and last path points to complete polygon boundaries." },
+      "0x66": { "mnemonic": "DRAW_PATH_STROKE", "args": 0, "layout": "[]", "description": "Draw the stroke outline for the active vertex collection." },
+      "0x67": { "mnemonic": "DRAW_PATH_FILL", "args": 0, "layout": "[]", "description": "Fill the interior boundary space of the active vertex collection." },
+      "0x68": { "mnemonic": "SET_STROKE_COLOR", "args": 1, "layout": "[HexColorValue]", "description": "Modify outline stroke rendering track target pigments." },
+      "0x69": { "mnemonic": "SET_SHADOW_BLUR", "args": 1, "layout": "[BlurRadiusPixels]", "description": "Configure blur parameters for drop shadow effects." },
+      "0x6A": { "mnemonic": "SET_SHADOW_COLOR", "args": 1, "layout": "[HexColorValue]", "description": "Configure color parameters for drop shadow effects." },
+      "0x6B": { "mnemonic": "SET_SHADOW_OFFSET", "args": 2, "layout": "[OffsetX, OffsetY]", "description": "Configure spatial direction variables for drop shadow effects." },
+      "0x6C": { "mnemonic": "SET_GRADIENT_FILL", "args": 4, "layout": "[X1, Y1, X2, Y2]", "description": "Initialize a linear color interpolation gradient engine fill." },
+      "0x6D": { "mnemonic": "ADD_GRADIENT_STOP", "args": 2, "layout": "[Offset0to100, HexColorValue]", "description": "Inject color interpolation target markers into active gradient definitions." },
+      "0x6E": { "mnemonic": "SET_COMPOSITE_OP", "args": 1, "layout": "[OperationModeIdx]", "description": "Alter standard blend mapping logic algorithms (e.g., multiply, screen, source-over)." },
+      "0x6F": { "mnemonic": "DRAW_BEZIER_CURVE", "args": 6, "layout": "[CP1X, CP1Y, CP2X, CP2Y, EndX, EndY]", "description": "Render advanced cubic bezier vector tracking lines." },
+      "0x70": { "mnemonic": "DRAW_QUADRATIC_CURVE", "args": 4, "layout": "[CPX, CPY, EndX, EndY]", "description": "Render advanced quadratic bezier vector tracking lines." },
+      "0x71": { "mnemonic": "DRAW_ELLIPSE", "args": 7, "layout": "[X, Y, RadX, RadY, Rotation, StartAng, EndAng]", "description": "Render asymmetrical circular geometries." },
+      "0x72": { "mnemonic": "GET_PIXEL_DATA", "args": 5, "layout": "[X, Y, W, H, TargetAddr]", "description": "Extract raw viewport coordinate buffer fields and write straight to memory registers." },
+      "0x73": { "mnemonic": "SET_IMAGE_SMOOTHING", "args": 1, "layout": "[BooleanState]", "description": "Toggle bilinear interpolation smoothing behaviors on stretched pixel maps." },
+      "0x74": { "mnemonic": "SET_LINE_DASH", "args": 2, "layout": "[DashLengthPixels, SpaceLengthPixels]", "description": "Configure line patterns for dashed outline styles." },
+      "0x75": { "mnemonic": "SET_LINE_JOIN", "args": 1, "layout": "[JoinModeIdx]", "description": "Configure corner join vertex styles (miter, round, bevel)." },
+      "0x76": { "mnemonic": "SET_LINE_CAP", "args": 1, "layout": "[CapModeIdx]", "description": "Configure line end termination cap styles (butt, round, square)." },
+      "0x77": { "mnemonic": "SET_TEXT_ALIGN", "args": 1, "layout": "[AlignModeIdx]", "description": "Alter structural font horizontal anchor tracking references (left, center, right)." },
+      "0x78": { "mnemonic": "SET_TEXT_BASELINE", "args": 1, "layout": "[BaselineModeIdx]", "description": "Alter structural font vertical alignment references (top, middle, bottom)." }
+    }
+  },
+  "instructions_for_contributing_agent": {
+    "step_1": "Read the backlog_specification_to_be_built schema to select a pending opcode.",
+    "step_2": "Open the cli.js file in this project workspace.",
+    "step_3": "Locate both TEMPLATE_ENGINE and the crushedHTML strings inside cli.js.",
+    "step_4": "Add the corresponding case block handler into the internal run() function switch statement inside both templates.",
+    "step_5": "Update the opc-spec.json and this roadmap file to mark the selected instruction as fully implemented."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "agent-isa",
+  "version": "1.0.0",
+  "description": "A zero-abstraction, ultra-speed binary engine for AI execution.",
+  "main": "engine.js",
+  "bin": {
+    "opc": "./cli.js"
+  },
+  "keywords": [
+    "ai-native",
+    "bytecode",
+    "virtual-machine",
+    "opc",
+    "agentic"
+  ],
+  "author": "casis.me",
+  "license": "MIT",
+  "files": [
+    "cli.js",
+    "opc-roadmap.json",
+    "opc-spec.json",
+    "README.md"
+  ],
+  "dependencies": {}
+}

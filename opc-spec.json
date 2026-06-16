@@ -1,0 +1,24 @@
+{
+  "framework": "Opc Engine",
+  "version": "1.0.0",
+  "description": "A Turing-complete binary virtual machine runtime optimized for direct AI execution streams.",
+  "memory_map": {
+    "0": "PROGRAM_COUNTER",
+    "1": "INPUT_MOUSE_X",
+    "2": "INPUT_MOUSE_Y",
+    "3": "RENDER_COUNT",
+    "10": "ENTITY_START_BLOCK"
+  },
+  "instruction_set_architecture": {
+    "0x00": { "mnemonic": "END", "args": 0, "description": "Halt thread execution." },
+    "0x01": { "mnemonic": "SET_MEM", "args": 2, "layout": "[Address, Value]", "description": "Write integer directly to memory location." },
+    "0x02": { "mnemonic": "ADD_MEM", "args": 2, "layout": "[Address, Value]", "description": "Add integer directly to memory location." },
+    "0x03": { "mnemonic": "SUB_MEM", "args": 2, "layout": "[Address, Value]", "description": "Subtract integer directly from memory location." },
+    "0x10": { "mnemonic": "MOVE_X", "args": 2, "layout": "[EntityIdx, Delta]", "description": "Add positional value to Entity X coordinate offset." },
+    "0x11": { "mnemonic": "MOVE_Y", "args": 2, "layout": "[EntityIdx, Delta]", "description": "Add positional value to Entity Y coordinate offset." },
+    "0x12": { "mnemonic": "FOLLOW_MOUSE", "args": 1, "layout": "[EntityIdx]", "description": "Directly map Entity coordinates to mouse memory locations." },
+    "0x13": { "mnemonic": "WRAP_SCREEN", "args": 1, "layout": "[EntityIdx]", "description": "Reset entity positions if canvas layout boundaries are exceeded." },
+    "0x20": { "mnemonic": "JUMP_IF_GREATER", "args": 3, "layout": "[Address, CompareVal, TargetPC]", "description": "Conditional branching. Changes Program Counter if memory condition is true." },
+    "0x21": { "mnemonic": "JUMP", "args": 1, "layout": "[TargetPC]", "description": "Forced mutation of execution pointer sequence." }
+  }
+}
